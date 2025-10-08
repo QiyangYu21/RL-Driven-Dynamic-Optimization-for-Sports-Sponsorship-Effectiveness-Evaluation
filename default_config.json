@@ -1,0 +1,86 @@
+{
+    "system": {
+        "state_dim": 512,
+        "action_dim": 128,
+        "hidden_dims": [512, 256, 128],
+        "learning_rate": 0.0003,
+        "batch_size": 8192,
+        "buffer_size": 1000000,
+        "gamma": 0.99,
+        "tau": 0.005,
+        "alpha": 0.2,
+        "target_entropy": null,
+        "device": "cuda",
+        "num_gpus": 1,
+        "strategic_interval": 90,
+        "tactical_interval": 7,
+        "operational_interval": 1,
+        "reward_weights": {
+            "brand_exposure": 0.3,
+            "engagement": 0.25,
+            "sentiment": 0.2,
+            "roi": 0.25,
+            "attribution": 0.1
+        },
+        "data_root": "./data",
+        "sportlogo_path": "./data/SportLogo",
+        "twitter_path": "./data/TED-S",
+        "api_endpoints": {
+            "sportradar": "https://api.sportradar.com/v1",
+            "nielsen": "https://api.nielsen.com/sports",
+            "twitter": "https://api.twitter.com/2"
+        },
+        "inference_batch_size": 32,
+        "max_latency_ms": 100.0,
+        "edge_deployment": true,
+        "log_dir": "./logs",
+        "checkpoint_dir": "./checkpoints",
+        "tensorboard": true,
+        "wandb_project": "sports-sponsorship-rl"
+    },
+    "cv": {
+        "input_size": [640, 640],
+        "confidence_threshold": 0.5,
+        "nms_threshold": 0.45,
+        "tracker": "bytetrack",
+        "fps_target": 45,
+        "logo_classes": [
+            "nike", "adidas", "puma", "reebok", "under_armour",
+            "coca_cola", "pepsi", "red_bull", "gatorade",
+            "mastercard", "visa", "emirates", "samsung", "sony"
+        ]
+    },
+    "nlp": {
+        "max_length": 512,
+        "embedding_dim": 768,
+        "sentiment_classes": 5,
+        "language_model": "roberta-large",
+        "fine_tune": true,
+        "dropout": 0.1
+    },
+    "gnn": {
+        "node_features": 128,
+        "edge_features": 32,
+        "num_layers": 3,
+        "aggregation": "attention",
+        "node_types": ["athlete", "team", "fan", "brand", "event"],
+        "edge_types": ["sponsorship", "social_connection", "engagement", "participation"]
+    },
+    "training": {
+        "num_episodes": 10000,
+        "max_steps_per_episode": 1000,
+        "eval_interval": 100,
+        "checkpoint_interval": 500,
+        "early_stopping_patience": 20,
+        "meta_batch_size": 16,
+        "meta_lr": 0.0001,
+        "adaptation_steps": 5,
+        "num_agents": 4,
+        "agent_types": ["brand_manager", "event_coordinator", "social_media", "analytics"],
+        "prioritized_replay": true,
+        "per_alpha": 0.6,
+        "per_beta": 0.4,
+        "curriculum_stages": 5,
+        "difficulty_increase_rate": 0.1
+    }
+}
